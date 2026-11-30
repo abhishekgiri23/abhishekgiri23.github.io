@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauerkraut Studio — Classic &amp; Pineapple Sauerkraut Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --accent-50: #F2F7F4;
+            --accent-100: #E1ECE6;
+            --accent-200: #C3D9CD;
+            --accent-500: #3E6B58;
+            --accent-600: #2D4A3E;
+            --accent-700: #22382F;
+            --accent-800: #182922;
+            --secondary-100: #F7EFE2;
+            --secondary-600: #9A652B;
+            --secondary-700: #7C4F1F;
+        }
+
+        body.theme-pineapple {
+            --accent-50: #FFFBEB;
+            --accent-100: #FEF3C7;
+            --accent-200: #FDE68A;
+            --accent-500: #D97706;
+            --accent-600: #B45309;
+            --accent-700: #92400E;
+            --accent-800: #78350F;
+            --secondary-100: #ECFDF5;
+            --secondary-600: #1E4D3B;
+            --secondary-700: #15382B;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #FAF8F5;
+            color: #292524;
+            transition: background-color 0.3s ease;
+        }
+
+        .font-serif-display {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+
+        /* Dynamic Theme Utility Classes */
+        .bg-theme-50 { background-color: var(--accent-50); }
+        .bg-theme-100 { background-color: var(--accent-100); }
+        .bg-theme-600 { background-color: var(--accent-600); }
+        .bg-theme-700 { background-color: var(--accent-700); }
+        .hover\:bg-theme-100:hover { background-color: var(--accent-100); }
+        .hover\:bg-theme-700:hover { background-color: var(--accent-700); }
+        .text-theme-600 { color: var(--accent-600); }
+        .text-theme-700 { color: var(--accent-700); }
+        .text-theme-800 { color: var(--accent-800); }
+        .border-theme-200 { border-color: var(--accent-200); }
+        .border-theme-600 { border-color: var(--accent-600); }
+        .bg-sec-100 { background-color: var(--secondary-100); }
+        .bg-sec-600 { background-color: var(--secondary-600); }
+        .hover\:bg-sec-700:hover { background-color: var(--secondary-700); }
+        .text-sec-700 { color: var(--secondary-700); }
+        .accent-theme { accent-color: var(--accent-600); }
+
+        .hero-gradient-classic {
+            background: linear-gradient(135deg, #22382F 0%, #2D4A3E 55%, #182922 100%);
+        }
+        .hero-gradient-pineapple {
+            background: linear-gradient(135deg, #92400E 0%, #B45309 48%, #1E4D3B 100%);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: var(--accent-200);
+            height: 0.55rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: var(--accent-600);
+            height: 1.35rem;
+            width: 1.35rem;
+            border-radius: 9999px;
+            border: 3px solid #FAF8F5;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            transition: transform 0.15s ease, background-color 0.3s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background-color: var(--accent-700);
+        }
+
+        .step-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-completed {
+            background-color: var(--accent-50);
+            border-color: var(--accent-200);
+        }
+    </style>
+</head>
+<body class="theme-classic antialiased">
+
+    <!-- Sticky Header & Top Recipe Switcher -->
+    <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div id="headerIconBox" class="w-10 h-10 rounded-xl bg-theme-600 text-white flex items-center justify-center shadow-xs shrink-0 text-xl transition-colors duration-300">
+                    🥬
+                </div>
+                <div>
+                    <h1 class="font-serif-display font-bold text-lg sm:text-xl text-stone-900 leading-tight">Sauerkraut Studio</h1>
+                    <p id="headerSubtitle" class="text-xs text-stone-500 hidden sm:block">2.0% Wild Lacto-Fermentation Guide</p>
+                </div>
+            </div>
+
+            <!-- Prominent Recipe Switcher Pill -->
+            <div class="order-3 sm:order-2 w-full sm:w-auto flex justify-center">
+                <div class="inline-flex p-1 rounded-2xl bg-stone-200/80 border border-stone-300/70 shadow-inner w-full sm:w-auto" role="tablist" aria-label="Select Sauerkraut Recipe">
+                    <button type="button" id="tab-classic" onclick="switchRecipe('classic')" role="tab" aria-selected="true"
+                        class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 bg-white text-[#2D4A3E] shadow-xs">
+                        <span>🥬</span>
+                        <span>Classic Caraway Sauerkraut</span>
+                    </button>
+                    <button type="button" id="tab-pineapple" onclick="switchRecipe('pineapple')" role="tab" aria-selected="false"
+                        class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-stone-600 hover:text-stone-900">
+                        <span>🍍</span>
+                        <span>Pineapple Sauerkraut</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Pill & Reset -->
+            <div class="order-2 sm:order-3 flex items-center gap-2">
+                <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-stone-200 shadow-xs">
+                    <span class="text-xs font-semibold text-stone-600 hidden md:inline">Progress</span>
+                    <div class="w-16 sm:w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-theme-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-xs font-bold text-theme-700 tabular-nums">0/5</span>
+                </div>
+                <button type="button" onclick="resetCurrentProgress()" title="Reset checklist progress for this recipe"
+                    class="p-2 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 transition text-xs font-medium flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/>
+                    </svg>
+                    <span class="hidden lg:inline">Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-8">
+
+        <!-- Hero Banner -->
+        <section id="heroBanner" class="hero-gradient-classic rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden transition-all duration-300">
+            <div class="relative z-10 max-w-2xl space-y-3">
+                <div id="heroBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium">
+                    <span>3 Ingredients • 2.0% Salt Ratio • 3–4 Weeks Ferment</span>
+                </div>
+                <h2 id="heroTitle" class="font-serif-display text-2xl sm:text-4xl font-bold tracking-tight">
+                    Crisp, Probiotic Classic Caraway Sauerkraut
+                </h2>
+                <p id="heroDesc" class="text-white/90 text-sm sm:text-base leading-relaxed">
+                    Adjust your green cabbage weight below. Every salt and caraway seed measurement updates automatically across the steps so your brine salinity stays locked at an exact <strong>2.0%</strong>.
+                </p>
+            </div>
+            <div class="hidden sm:block absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+        </section>
+
+        <!-- Grid: Dynamic Batch Calculator & Equipment Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Dynamic Batch Calculator -->
+            <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-xs space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+                    <div>
+                        <h3 class="font-serif-display text-xl font-bold text-stone-900 flex items-center gap-2">
+                            <span class="text-theme-600">⚖️</span>
+                            <span>Batch &amp; Ratio Calculator</span>
+                        </h3>
+                        <p id="calcSubtitle" class="text-xs text-stone-500 mt-0.5">Precision 20g non-iodized sea salt per 1,000g (1 kg) of cabbage</p>
+                    </div>
+                    <span id="jarBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sec-100 text-sec-700 text-xs font-semibold transition-colors">
+                        <span>🫙</span>
+                        <span id="jarBadgeText">Recommended: 1.2L – 1.5L Jar</span>
+                    </span>
+                </div>
+
+                <!-- Primary Cabbage Weight Controls -->
+                <div class="space-y-4 bg-[#F3EFE6]/70 p-4 sm:p-5 rounded-2xl border border-stone-200/70">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <label for="weightInput" class="text-sm font-bold text-stone-800">
+                            <span>Green Cabbage Weight</span>
+                            <span class="font-normal text-stone-500">(cored &amp; trimmed)</span>
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="weightInput" min="500" max="5000" step="100" value="1000"
+                                class="w-24 text-right font-bold text-lg text-theme-800 bg-white border border-stone-300 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-stone-400">
+                            <span class="text-sm font-semibold text-stone-600">grams</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider -->
+                    <div class="pt-1">
+                        <input type="range" id="weightSlider" min="500" max="5000" step="100" value="1000" class="w-full">
+                        <div class="flex justify-between text-[11px] font-medium text-stone-400 mt-1">
+                            <span>500g</span>
+                            <span>1.5 kg</span>
+                            <span>3 kg</span>
+                            <span>5 kg</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Preset Buttons -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1" id="presetContainer">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Recipe-Specific Modifiers (Caraway OR Pineapple + Aromatics) -->
+                <div id="modifiersContainer" class="space-y-3 px-1">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Salt Math Breakdown Pill (especially helpful for Pineapple total weight) -->
+                <div id="saltMathBar" class="px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200/80 text-xs text-stone-600 flex flex-wrap items-center justify-between gap-2">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Scaled Ingredients Output Grid -->
+                <div id="ingredientsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Equipment Checklist -->
+            <section class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/90 shadow-xs space-y-5">
+                <div class="border-b border-stone-100 pb-4">
+                    <h3 class="font-serif-display text-xl font-bold text-stone-900 flex items-center gap-2">
+                        <span class="text-sec-700">🧰</span>
+                        <span>Essential Gear Checklist</span>
+                    </h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Check off your tools before starting (auto-saved)</p>
+                </div>
+
+                <ul class="space-y-3" id="equipmentList">
+                    <!-- Rendered dynamically -->
+                </ul>
+
+                <!-- Golden Rule Callout -->
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-3">
+                    <span class="text-base leading-none mt-0.5">🛡️</span>
+                    <p id="goldenRuleText" class="text-xs text-amber-900 leading-relaxed">
+                        <strong>Golden Rule:</strong> Always use <strong>non-iodized sea salt or kosher salt</strong>. Iodine and anti-caking agents can inhibit beneficial lactic acid bacteria.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Step-by-Step Interactive Guide -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <h3 class="font-serif-display text-2xl font-bold text-stone-900">Step-by-Step Process</h3>
+                    <p class="text-sm text-stone-500">Check off steps as you go — ingredient amounts inside update live</p>
+                </div>
+                <span id="timeSummaryBadge" class="text-xs font-medium text-stone-600 bg-white px-3 py-1.5 rounded-full border border-stone-200">
+                    Active Prep: ~20 mins • Ferment: 3–4 Weeks
+                </span>
+            </div>
+
+            <!-- Dynamic Steps List -->
+            <div class="space-y-4" id="stepsContainer">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Interactive Fermentation Timeline & Harvest Date Calculator -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+                    <div>
+                        <h4 class="font-serif-display text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
+                            <span>📅</span>
+                            <span>Fermentation Timeline &amp; Harvest Calculator</span>
+                        </h4>
+                        <p class="text-xs text-stone-500 mt-0.5">Tap any fermentation stage to inspect flavor &amp; bubbling milestones</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-[#F3EFE6] px-3 py-1.5 rounded-xl border border-stone-200">
+                        <label for="startDate" class="text-xs font-semibold text-stone-600">Start Batch Today:</label>
+                        <input type="date" id="startDate" onchange="renderTimeline()" class="bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-semibold text-stone-800">
+                    </div>
+                </div>
+
+                <!-- Target Harvest Date Summary Strip -->
+                <div id="targetDateSummary" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Milestone Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="milestoneButtons">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Selected Milestone Detail Box -->
+                <div id="milestoneDetailBox" class="p-4 rounded-2xl bg-theme-50 border border-theme-200 text-xs sm:text-sm text-stone-700 leading-relaxed transition-colors">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Batch Completion Celebration Banner -->
+        <div id="completionBanner" class="hidden bg-theme-700 text-white rounded-3xl p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors">
+            <div class="flex items-center gap-4">
+                <div id="completionEmoji" class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">
+                    🥬
+                </div>
+                <div>
+                    <h4 id="completionTitle" class="font-serif-display text-lg font-bold">Batch Complete &amp; Fermenting!</h4>
+                    <p id="completionDesc" class="text-xs sm:text-sm text-white/90">Your sauerkraut is packed and submerged. Let beneficial lactobacillus work its magic!</p>
+                </div>
+            </div>
+            <button type="button" onclick="resetCurrentProgress()" class="px-4 py-2 rounded-xl bg-white text-stone-900 text-xs font-bold hover:bg-stone-100 transition shrink-0">
+                Start New Batch
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 border-t border-stone-200/80 text-center text-xs text-stone-500">
+        <p>Sauerkraut Studio • Precision 2.0% Wild Fermentation for Classic Caraway &amp; Tropical Pineapple Sauerkraut</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. RECIPE CONFIGURATIONS & STATE
+        // ==========================================
+        const STORAGE_KEY = 'sauerkraut_studio_v2';
+
+        const SHARED_EQUIPMENT = [
+            {
+                id: 'ferment-jar',
+                name: 'Glass Fermentation Jar with Airlock',
+                desc: 'Wide-mouth glass jar with water airlock or fermentation lid',
+                link: 'https://amzn.eu/d/0eLh4Iq7',
+                linkLabel: 'View Jar',
+                featured: true,
+                btnClass: 'bg-theme-600 hover:bg-theme-700'
+            },
+            {
+                id: 'ferment-weights',
+                name: 'Glass Fermentation Weights',
+                desc: 'Keeps shredded cabbage & fruit submerged under brine',
+                link: 'https://amzn.eu/d/0beqIcKm',
+                linkLabel: 'View Weights',
+                featured: true,
+                btnClass: 'bg-sec-600 hover:bg-sec-700'
+            },
+            {
+                id: 'kitchen-scale',
+                name: 'Digital Kitchen Scale',
+                desc: 'Essential for exact 2.0% sea salt precision',
+                featured: false
+            },
+            {
+                id: 'bowl-knife',
+                name: "Large Mixing Bowl & Chef's Knife / Mandoline",
+                desc: 'For slicing and massaging cabbage without spilling brine',
+                featured: false
+            }
+        ];
+
+        const RECIPES = {
+            classic: {
+                id: 'classic',
+                name: 'Classic Caraway Sauerkraut',
+                icon: '🥬',
+                headerSubtitle: '2.0% Salt Ratio • Traditional Caraway Ferment',
+                heroGradient: 'hero-gradient-classic',
+                heroBadge: '3 Ingredients • 2.0% Salt Ratio • 3–4 Weeks Ferment',
+                heroTitle: 'Crisp, Probiotic Classic Caraway Sauerkraut',
+                heroDesc: 'Adjust your green cabbage weight below. Every salt and caraway seed measurement updates automatically across the steps so your brine salinity stays locked at an exact <strong>2.0%</strong>.',
+                calcSubtitle: 'Precision 20g non-iodized sea salt per 1,000g (1 kg) of green cabbage',
+                timeSummary: 'Active Prep: ~20 mins • Ferment: 3–4 Weeks',
+                goldenRule: '<strong>Golden Rule:</strong> Always use <strong>non-iodized sea salt or kosher salt</strong>. Iodine and anti-caking agents can inhibit beneficial lactic acid bacteria.',
+                milestones: [
+                    {
+                        label: 'Day 1–3',
+                        sub: 'Initial Brine & CO₂',
+                        daysOffset: 3,
+                        title: 'Day 1–3: Vigorous CO₂ Bubbling & Brine Rise',
+                        desc: 'Tiny bubbles form and push brine upward—this is why leaving 3–4 cm headroom and placing a small plate beneath your jar prevents overflow. Ensure your glass weights keep all cabbage submerged.'
+                    },
+                    {
+                        label: 'Week 1',
+                        sub: 'Tangy Shift',
+                        daysOffset: 7,
+                        title: 'Week 1 (Day 7): Acidity Builds & Color Softens',
+                        desc: 'Vigorous bubbling begins to settle as Leuconostoc bacteria give way to Lactobacillus. The green cabbage shifts toward a translucent pale gold with a crisp, lightly tart bite.'
+                    },
+                    {
+                        label: 'Week 2',
+                        sub: 'Developing Sourness',
+                        daysOffset: 14,
+                        title: 'Week 2 (Day 14): Clean Lactic Tang & Caraway Aroma',
+                        desc: 'Brine turns pleasantly cloudy with beneficial probiotics and aromatic caraway notes infuse the kraut. Taste a forkful if you enjoy a young, ultra-crunchy sauerkraut.'
+                    },
+                    {
+                        label: 'Week 3–4 Harvest',
+                        sub: 'Peak Probiotic Kraut',
+                        daysOffset: 21,
+                        title: 'Week 3–4 (Days 21–28): Peak Probiotic Harvest',
+                        desc: 'Between Week 3 and Week 4, your sauerkraut reaches classic, complex sourness. Remove the glass fermentation weights, seal tightly with a storage lid, and refrigerate for up to 6 months.'
+                    }
+                ],
+                completionTitle: 'Classic Caraway Sauerkraut Packed!',
+                completionDesc: 'Your cabbage is salted at 2.0%, infused with caraway seeds, and submerged beneath brine. Ferment at 18–22°C for 3–4 weeks.'
+            },
+            pineapple: {
+                id: 'pineapple',
+                name: 'Pineapple Sauerkraut',
+                icon: '🍍',
+                headerSubtitle: '2.0% Total-Weight Salt • Tropical Ginger & Turmeric',
+                heroGradient: 'hero-gradient-pineapple',
+                heroBadge: 'Cabbage + Fresh Pineapple • 2.0% Total Salt • 2–3 Weeks Peak',
+                heroTitle: 'Golden, Tangy Pineapple Ginger Sauerkraut',
+                heroDesc: 'Sweet-tart fresh pineapple pairs with crisp green cabbage and warming aromatics. Salt is calculated at an exact <strong>2.0% of total produce weight (Cabbage + Pineapple)</strong> for safe, vibrant fermentation.',
+                calcSubtitle: 'Exact 2.0% sea salt calculated on combined Cabbage + Pineapple weight',
+                timeSummary: 'Active Prep: ~25 mins • Ferment: 2–3 Weeks (Up to 4 Wks)',
+                goldenRule: '<strong>Pineapple Pro Tip:</strong> Use <strong>fresh ripe pineapple</strong> (not canned, which lacks wild yeasts/enzymes). Because pineapple adds natural fruit sugars, early CO₂ bubbling in Days 2–7 will be extra lively—leave 4 cm headroom!',
+                milestones: [
+                    {
+                        label: 'Day 1–3',
+                        sub: 'Lively Fruit Fizz',
+                        daysOffset: 3,
+                        title: 'Day 1–3: Accelerated Sugar-Fed Bubbling',
+                        desc: 'Natural sugars in fresh pineapple kick-start fermentation faster than plain cabbage. Expect active fizzing and juicy golden brine rising—keep your jar on a saucer and verify the glass weights hold everything down.'
+                    },
+                    {
+                        label: 'Week 1',
+                        sub: 'Bright & Juicy',
+                        daysOffset: 7,
+                        title: 'Week 1 (Day 7): Tropical Tangy Check-In',
+                        desc: 'The pineapple softens slightly and infuses the cabbage with bright, sweet-sour tropical acidity. Early sweetness begins converting into clean lactic acid.'
+                    },
+                    {
+                        label: 'Week 2',
+                        sub: 'Ideal Balance',
+                        daysOffset: 14,
+                        title: 'Week 2 (Day 14): First Harvest Window (Sweet-Tart Peak)',
+                        desc: 'Start tasting around Day 14! Two weeks preserves a vibrant hint of tropical pineapple aroma alongside crisp, tangy sauerkraut—move to the fridge now for a brighter, fruitier profile.'
+                    },
+                    {
+                        label: 'Week 3–4 Harvest',
+                        sub: 'Deep Tropical Tang',
+                        daysOffset: 21,
+                        title: 'Week 3–4 (Days 21–28): Full Probiotic Tanginess',
+                        desc: 'By Week 3, nearly all fruit sugars have fermented into complex, zesty sourness with warming ginger/turmeric notes. Remove weights, cap tightly, and refrigerate for up to 4–5 months.'
+                    }
+                ],
+                completionTitle: 'Pineapple Sauerkraut Packed & Bubbling!',
+                completionDesc: 'Your cabbage and pineapple are salted at 2.0% total weight and weighed down under golden juice. Taste around Day 14–21!'
+            }
+        };
+
+        // Application State
+        let appState = {
+            activeRecipe: 'classic',
+            classic: {
+                cabbageWeight: 1000,
+                carawayLevel: 'standard', // 'light' (0.5%), 'standard' (1.0%), 'bold' (1.5%)
+                completedSteps: {},
+                checkedEquip: {},
+                selectedMilestone: 0
+            },
+            pineapple: {
+                cabbageWeight: 1000,
+                pineappleRatio: 0.30,     // 0.20 (Subtle), 0.30 (Balanced), 0.40 (Tropical Bold)
+                aromaticType: 'ginger',   // 'ginger' (1.5% ginger + 0.5% turmeric), 'caraway' (0.8% caraway), 'pure' (none)
+                completedSteps: {},
+                checkedEquip: {},
+                selectedMilestone: 0
+            },
+            startDate: new Date().toISOString().split('T')[0]
+        };
+
+        // Load & Save State in localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.activeRecipe && RECIPES[parsed.activeRecipe]) {
+                        appState.activeRecipe = parsed.activeRecipe;
+                    }
+                    if (parsed.classic) Object.assign(appState.classic, parsed.classic);
+                    if (parsed.pineapple) Object.assign(appState.pineapple, parsed.pineapple);
+                    if (parsed.startDate) appState.startDate = parsed.startDate;
+                }
+            } catch (e) {
+                console.warn('Could not load saved state:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                const dateEl = document.getElementById('startDate');
+                if (dateEl && dateEl.value) {
+                    appState.startDate = dateEl.value;
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+        }
+
+        // ==========================================
+        // 2. PRECISION CALCULATIONS & FORMATTERS
+        // ==========================================
+        function formatTeaspoons(tsp) {
+            if (tsp <= 0.05) return '0 tsp';
+            if (tsp < 0.35) return '~¼ tsp';
+            if (tsp < 0.65) return '~½ tsp';
+            if (tsp < 0.88) return '~¾ tsp';
+            const whole = Math.floor(tsp);
+            const rem = tsp - whole;
+            let frac = '';
+            if (rem >= 0.2 && rem < 0.42) frac = '⅓';
+            else if (rem >= 0.42 && rem < 0.62) frac = '½';
+            else if (rem >= 0.62 && rem < 0.85) frac = '⅔';
+            else if (rem >= 0.85) return `~${whole + 1} tsp`;
+            return `~${whole > 0 ? whole : ''}${frac} tsp`;
+        }
+
+        function getClassicQuantities() {
+            const cabbageGrams = appState.classic.cabbageWeight;
+            const totalGrams = cabbageGrams;
+            const saltGrams = cabbageGrams * 0.02; // Exact 2.0%
+            const saltTsp = saltGrams / 6;
+
+            const carawayMap = {
+                light: { pct: 0.005, label: 'Light (0.5%)' },
+                standard: { pct: 0.010, label: 'Classic (1.0%)' },
+                bold: { pct: 0.015, label: 'Bold (1.5%)' }
+            };
+            const cfg = carawayMap[appState.classic.carawayLevel] || carawayMap.standard;
+            const carawayGrams = cabbageGrams * cfg.pct;
+            const carawayTsp = carawayGrams / 2.2;
+
+            return {
+                cabbageGrams,
+                totalGrams,
+                saltGrams,
+                cabbageStr: `${cabbageGrams.toLocaleString()} g`,
+                kgStr: `${(cabbageGrams / 1000).toFixed(2)} kg`,
+                saltStr: `${saltGrams.toFixed(1)} g`,
+                saltTspStr: formatTeaspoons(saltTsp),
+                carawayStr: `${carawayGrams.toFixed(1)} g`,
+                carawayTspStr: formatTeaspoons(carawayTsp)
+            };
+        }
+
+        function getPineappleQuantities() {
+            const cabbageGrams = appState.pineapple.cabbageWeight;
+            const ratio = appState.pineapple.pineappleRatio;
+            const pineappleGrams = Math.round(cabbageGrams * ratio);
+            const totalGrams = cabbageGrams + pineappleGrams;
+
+            // Exact 2.0% of total produce weight (Cabbage + Pineapple)
+            const saltGrams = totalGrams * 0.02;
+            const saltTsp = saltGrams / 6;
+
+            const aromaticType = appState.pineapple.aromaticType;
+            let aromaticTitle = 'Ginger & Turmeric';
+            let aromaticValueStr = '';
+            let aromaticSubStr = '';
+            let aromaticInlineStr = '';
+
+            if (aromaticType === 'ginger') {
+                const gingerGrams = Math.round(totalGrams * 0.015);   // 1.5% fresh grated ginger
+                const turmericGrams = (totalGrams * 0.004).toFixed(1); // 0.4% turmeric powder
+                aromaticTitle = 'Ginger & Turmeric';
+                aromaticValueStr = `${gingerGrams} g + ${turmericGrams} g`;
+                aromaticSubStr = `${formatTeaspoons(gingerGrams / 5)} ginger • ${formatTeaspoons(parseFloat(turmericGrams) / 2.3)} turmeric`;
+                aromaticInlineStr = `<strong class="text-sec-700 bg-sec-100 px-1.5 py-0.5 rounded">${gingerGrams} g grated fresh ginger</strong> and <strong class="text-sec-700 bg-sec-100 px-1.5 py-0.5 rounded">${turmericGrams} g turmeric</strong> (plus a pinch of black pepper)`;
+            } else if (aromaticType === 'caraway') {
+                const carawayGrams = (totalGrams * 0.008).toFixed(1); // 0.8% caraway
+                aromaticTitle = 'Caraway Seeds (0.8%)';
+                aromaticValueStr = `${carawayGrams} g`;
+                aromaticSubStr = `${formatTeaspoons(parseFloat(carawayGrams) / 2.2)} whole seeds`;
+                aromaticInlineStr = `<strong class="text-sec-700 bg-sec-100 px-1.5 py-0.5 rounded">${carawayGrams} g (${formatTeaspoons(parseFloat(carawayGrams) / 2.2)}) whole caraway seeds</strong>`;
+            } else {
+                aromaticTitle = 'Aromatic Booster';
+                aromaticValueStr = 'None';
+                aromaticSubStr = 'Pure pineapple & cabbage';
+                aromaticInlineStr = 'no extra spices (keeping a clean, pure pineapple-cabbage flavor)';
+            }
+
+            return {
+                cabbageGrams,
+                pineappleGrams,
+                totalGrams,
+                saltGrams,
+                aromaticType,
+                cabbageStr: `${cabbageGrams.toLocaleString()} g`,
+                pineappleStr: `${pineappleGrams.toLocaleString()} g`,
+                totalStr: `${totalGrams.toLocaleString()} g`,
+                saltStr: `${saltGrams.toFixed(1)} g`,
+                saltTspStr: formatTeaspoons(saltTsp),
+                aromaticTitle,
+                aromaticValueStr,
+                aromaticSubStr,
+                aromaticInlineStr
+            };
+        }
+
+        // ==========================================
+        // 3. UI SWITCHING & RENDERING
+        // ==========================================
+        function switchRecipe(recipeId) {
+            if (!RECIPES[recipeId]) return;
+            appState.activeRecipe = recipeId;
+            saveState();
+
+            // Toggle body theme class
+            document.body.classList.remove('theme-classic', 'theme-pineapple');
+            document.body.classList.add(`theme-${recipeId}`);
+
+            // Update Top Switcher Tabs
+            const tabClassic = document.getElementById('tab-classic');
+            const tabPineapple = document.getElementById('tab-pineapple');
+
+            if (recipeId === 'classic') {
+                tabClassic.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 bg-white text-[#2D4A3E] shadow-xs';
+                tabClassic.setAttribute('aria-selected', 'true');
+                tabPineapple.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-stone-600 hover:text-stone-900';
+                tabPineapple.setAttribute('aria-selected', 'false');
+            } else {
+                tabPineapple.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 bg-white text-[#B45309] shadow-xs';
+                tabPineapple.setAttribute('aria-selected', 'true');
+                tabClassic.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-stone-600 hover:text-stone-900';
+                tabClassic.setAttribute('aria-selected', 'false');
+            }
+
+            renderFullRecipe();
+        }
+
+        function renderFullRecipe() {
+            const recipe = RECIPES[appState.activeRecipe];
+            const currentWeight = appState[recipe.id].cabbageWeight;
+
+            // Header & Hero
+            document.getElementById('headerIconBox').textContent = recipe.icon;
+            document.getElementById('headerSubtitle').textContent = recipe.headerSubtitle;
+
+            const heroBanner = document.getElementById('heroBanner');
+            heroBanner.classList.remove('hero-gradient-classic', 'hero-gradient-pineapple');
+            heroBanner.classList.add(recipe.heroGradient);
+
+            document.getElementById('heroBadge').innerHTML = `<span>${recipe.heroBadge}</span>`;
+            document.getElementById('heroTitle').textContent = recipe.heroTitle;
+            document.getElementById('heroDesc').innerHTML = recipe.heroDesc;
+
+            // Calculator Controls
+            document.getElementById('calcSubtitle').textContent = recipe.calcSubtitle;
+            document.getElementById('weightInput').value = currentWeight;
+            document.getElementById('weightSlider').value = Math.min(5000, Math.max(500, currentWeight));
+
+            renderPresets();
+            renderModifiers();
+            renderIngredientsAndMath();
+            renderEquipment();
+
+            document.getElementById('goldenRuleText').innerHTML = recipe.goldenRule;
+            document.getElementById('timeSummaryBadge').textContent = recipe.timeSummary;
+
+            renderSteps();
+            renderTimeline();
+            updateOverallProgress();
+        }
+
+        function renderPresets() {
+            const currentWeight = appState[appState.activeRecipe].cabbageWeight;
+            const presets = [
+                { grams: 500, label: '500g' },
+                { grams: 1000, label: '1 kg' },
+                { grams: 2000, label: '2 kg' },
+                { grams: 3000, label: '3 kg' }
+            ];
+            const container = document.getElementById('presetContainer');
+            let html = `<span class="text-xs font-medium text-stone-500 mr-1">Quick batches:</span>`;
+            presets.forEach(p => {
+                const isActive = currentWeight === p.grams;
+                const cls = isActive
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-theme-600 border border-theme-600 text-white shadow-xs transition'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-stone-700 hover:border-stone-400 transition';
+                html += `<button type="button" onclick="setCabbageWeight(${p.grams})" class="${cls}">${p.label}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderModifiers() {
+            const container = document.getElementById('modifiersContainer');
+            if (appState.activeRecipe === 'classic') {
+                const lvl = appState.classic.carawayLevel;
+                const btnCls = (id) => lvl === id
+                    ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-sec-700 shadow-xs transition'
+                    : 'px-3 py-1 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 transition';
+
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-stone-600 flex items-center gap-1.5">
+                            <span>🌿</span>
+                            <span>Caraway Seed Intensity:</span>
+                        </span>
+                        <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200/80">
+                            <button type="button" onclick="setCarawayLevel('light')" class="${btnCls('light')}">Light (0.5%)</button>
+                            <button type="button" onclick="setCarawayLevel('standard')" class="${btnCls('standard')}">Classic (1.0%)</button>
+                            <button type="button" onclick="setCarawayLevel('bold')" class="${btnCls('bold')}">Bold (1.5%)</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const ratio = appState.pineapple.pineappleRatio;
+                const arom = appState.pineapple.aromaticType;
+                const rCls = (val) => Math.abs(ratio - val) < 0.01
+                    ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-theme-700 shadow-xs transition'
+                    : 'px-3 py-1 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 transition';
+                const aCls = (val) => arom === val
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-sec-700 shadow-xs transition'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 transition';
+
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-semibold text-stone-600 flex items-center gap-1.5">
+                            <span>🍍</span>
+                            <span>Fresh Pineapple Ratio:</span>
+                        </span>
+                        <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200/80">
+                            <button type="button" onclick="setPineappleRatio(0.20)" class="${rCls(0.20)}">Subtle (20%)</button>
+                            <button type="button" onclick="setPineappleRatio(0.30)" class="${rCls(0.30)}">Balanced (30%)</button>
+                            <button type="button" onclick="setPineappleRatio(0.40)" class="${rCls(0.40)}">Tropical Bold (40%)</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <span class="text-xs font-semibold text-stone-600 flex items-center gap-1.5">
+                            <span>✨</span>
+                            <span>Aromatic Booster:</span>
+                        </span>
+                        <div class="inline-flex flex-wrap rounded-xl bg-stone-100 p-1 border border-stone-200/80">
+                            <button type="button" onclick="setPineappleAromatic('ginger')" class="${aCls('ginger')}">Ginger + Turmeric</button>
+                            <button type="button" onclick="setPineappleAromatic('caraway')" class="${aCls('caraway')}">Classic Caraway</button>
+                            <button type="button" onclick="setPineappleAromatic('pure')" class="${aCls('pure')}">Pure Pineapple</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderIngredientsAndMath() {
+            const grid = document.getElementById('ingredientsGrid');
+            const mathBar = document.getElementById('saltMathBar');
+            const jarBadgeText = document.getElementById('jarBadgeText');
+
+            if (appState.activeRecipe === 'classic') {
+                const q = getClassicQuantities();
+                const recommendedLiters = Math.max(0.75, (q.totalGrams / 1000) * 1.2);
+                jarBadgeText.textContent = `Recommended: ~${recommendedLiters.toFixed(1)}L Jar`;
+
+                mathBar.innerHTML = `
+                    <span class="font-semibold text-stone-700">2.0% Salinity Formula:</span>
+                    <span class="font-mono text-xs text-theme-800 bg-theme-50 px-2 py-0.5 rounded border border-theme-200">
+                        ${q.cabbageGrams.toLocaleString()}g cabbage × 0.02 = <strong>${q.saltStr} salt</strong>
+                    </span>
+                `;
+
+                grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3.5';
+                grid.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-theme-50 border border-theme-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-theme-700 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider">Green Cabbage</span>
+                            <span>🥬</span>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-stone-900 tabular-nums">${q.cabbageStr}</div>
+                            <div class="text-xs text-theme-700 font-medium mt-0.5">${q.kgStr} finely shredded</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-stone-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider">Sea Salt (2.0%)</span>
+                            <span>🧂</span>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-stone-900 tabular-nums">${q.saltStr}</div>
+                            <div class="text-xs text-stone-500 font-medium mt-0.5">${q.saltTspStr} non-iodized</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-sec-100/70 border border-stone-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-sec-700 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider">Caraway Seeds</span>
+                            <span>🌿</span>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-stone-900 tabular-nums">${q.carawayStr}</div>
+                            <div class="text-xs text-sec-700 font-medium mt-0.5">${q.carawayTspStr} whole seeds</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const q = getPineappleQuantities();
+                const recommendedLiters = Math.max(0.8, (q.totalGrams / 1000) * 1.2);
+                jarBadgeText.textContent = `Recommended: ~${recommendedLiters.toFixed(1)}L Jar (${q.totalStr} total)`;
+
+                mathBar.innerHTML = `
+                    <span class="font-semibold text-stone-700">Total-Weight 2.0% Salt:</span>
+                    <span class="font-mono text-xs text-theme-800 bg-theme-50 px-2 py-0.5 rounded border border-theme-200">
+                        (${q.cabbageGrams.toLocaleString()}g + ${q.pineappleGrams.toLocaleString()}g = ${q.totalStr}) × 0.02 = <strong>${q.saltStr} salt</strong>
+                    </span>
+                `;
+
+                grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2.5';
+                grid.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-sec-100/70 border border-stone-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-sec-700 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Cabbage</span>
+                            <span>🥬</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-stone-900 tabular-nums">${q.cabbageStr}</div>
+                            <div class="text-[11px] text-sec-700 font-medium mt-0.5">Finely shredded</div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-theme-50 border border-theme-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-theme-700 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Pineapple</span>
+                            <span>🍍</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-stone-900 tabular-nums">${q.pineappleStr}</div>
+                            <div class="text-[11px] text-theme-700 font-medium mt-0.5">Fresh bite-size tidbits</div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-stone-600 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Sea Salt (2%)</span>
+                            <span>🧂</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-stone-900 tabular-nums">${q.saltStr}</div>
+                            <div class="text-[11px] text-stone-500 font-medium mt-0.5">${q.saltTspStr} total weight</div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-theme-50/60 border border-theme-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-theme-800 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider truncate">${q.aromaticTitle}</span>
+                            <span>✨</span>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-stone-900 tabular-nums leading-tight">${q.aromaticValueStr}</div>
+                            <div class="text-[11px] text-stone-600 font-medium mt-0.5">${q.aromaticSubStr}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderEquipment() {
+            const checkedMap = appState[appState.activeRecipe].checkedEquip;
+            const list = document.getElementById('equipmentList');
+
+            list.innerHTML = SHARED_EQUIPMENT.map(item => {
+                const isChecked = !!checkedMap[item.id];
+                if (item.featured) {
+                    return `
+                        <li class="p-3.5 rounded-2xl border border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/70 transition flex items-start justify-between gap-3">
+                            <label class="flex items-start gap-3 cursor-pointer select-none flex-1">
+                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEquipment('${item.id}')" class="mt-1 w-4 h-4 rounded accent-theme cursor-pointer">
+                                <div>
+                                    <span class="text-sm font-bold text-stone-900 block">${item.name}</span>
+                                    <span class="text-xs text-stone-500 block mt-0.5">${item.desc}</span>
+                                </div>
+                            </label>
+                            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+                               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${item.btnClass} text-white text-xs font-semibold shadow-xs transition">
+                                <span>${item.linkLabel}</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
+                                </svg>
+                            </a>
+                        </li>
+                    `;
+                }
+                return `
+                    <li class="p-3 rounded-2xl border border-stone-200/80 hover:bg-stone-50 transition">
+                        <label class="flex items-start gap-3 cursor-pointer select-none">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEquipment('${item.id}')" class="mt-1 w-4 h-4 rounded accent-theme cursor-pointer">
+                            <div>
+                                <span class="text-sm font-semibold text-stone-800 block">${item.name}</span>
+                                <span class="text-xs text-stone-500">${item.desc}</span>
+                            </div>
+                        </label>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function renderSteps() {
+            const recipeId = appState.activeRecipe;
+            const completed = appState[recipeId].completedSteps;
+            const container = document.getElementById('stepsContainer');
+
+            let stepsData = [];
+
+            if (recipeId === 'classic') {
+                const q = getClassicQuantities();
+                stepsData = [
+                    {
+                        num: 1,
+                        title: '1. Prep & Finely Shred the Cabbage',
+                        badge: '5–8 mins',
+                        body: `Peel off 1–2 clean outer cabbage leaves and set them aside intact (to use as a "follower" cap later). Cut out the tough core, then finely slice <strong class="text-theme-800 bg-theme-100 px-1.5 py-0.5 rounded">${q.cabbageStr}</strong> (${q.kgStr}) of green cabbage into thin ribbons (about 2–3 mm wide) into a large mixing bowl.`
+                    },
+                    {
+                        num: 2,
+                        title: '2. Salt & Massage Until Briny',
+                        badge: '7–10 mins',
+                        body: `Sprinkle <strong class="text-stone-900 bg-stone-200/80 px-1.5 py-0.5 rounded">${q.saltStr}</strong> (${q.saltTspStr}) of non-iodized sea salt evenly over the shredded cabbage. Massage and squeeze firmly with clean hands for <strong>7–10 minutes</strong> until the cabbage wilts to half its volume and releases abundant natural brine.`,
+                        hasTimer: true
+                    },
+                    {
+                        num: 3,
+                        title: '3. Fold in the Caraway Seeds',
+                        badge: '1 min',
+                        body: `Scatter <strong class="text-sec-700 bg-sec-100 px-1.5 py-0.5 rounded">${q.carawayStr}</strong> (${q.carawayTspStr}) of whole caraway seeds over the massaged cabbage and toss thoroughly so the aromatic seeds are evenly distributed.`
+                    },
+                    {
+                        num: 4,
+                        title: '4. Pack Tightly & Weigh Down with Glass Weights',
+                        badge: '3–5 mins',
+                        body: `Pack the cabbage a handful at a time into your clean <a href="https://amzn.eu/d/0eLh4Iq7" target="_blank" rel="noopener noreferrer" class="text-theme-700 underline font-semibold">glass fermentation jar</a>, pressing down firmly to eliminate air pockets. Pour all remaining brine over top. Tuck your reserved outer cabbage leaf over the shreds and place your <a href="https://amzn.eu/d/0beqIcKm" target="_blank" rel="noopener noreferrer" class="text-sec-700 underline font-semibold">glass fermentation weights</a> on top so <strong>everything stays submerged under brine</strong> (leave ~3–4 cm headspace).`
+                    },
+                    {
+                        num: 5,
+                        title: '5. Ferment for 3–4 Weeks',
+                        badge: '18°C–22°C',
+                        body: `Seal your fermentation jar with its airlock lid and set it on a small plate out of direct sunlight for <strong>3 to 4 weeks</strong>. Once it reaches your desired tanginess, remove the glass weights, cap tightly, and refrigerate for up to 6 months.`
+                    }
+                ];
+            } else {
+                const q = getPineappleQuantities();
+                stepsData = [
+                    {
+                        num: 1,
+                        title: '1. Shred Cabbage & Dice Fresh Pineapple',
+                        badge: '8–10 mins',
+                        body: `Save 1–2 intact outer cabbage leaves for capping later. Core and thinly shred <strong class="text-sec-700 bg-sec-100 px-1.5 py-0.5 rounded">${q.cabbageStr}</strong> of green cabbage into a large mixing bowl. Core fresh ripe pineapple and dice <strong class="text-theme-800 bg-theme-100 px-1.5 py-0.5 rounded">${q.pineappleStr}</strong> into bite-sized tidbits (reserve any juice on your cutting board!).`
+                    },
+                    {
+                        num: 2,
+                        title: '2. Salt Cabbage First & Massage Until Juicy',
+                        badge: '7–10 mins',
+                        body: `Sprinkle <strong class="text-stone-900 bg-stone-200/80 px-1.5 py-0.5 rounded">${q.saltStr}</strong> (${q.saltTspStr} — calculated at 2.0% of your <strong>${q.totalStr}</strong> combined weight) over the shredded cabbage first so you can massage it firmly without crushing the pineapple. Massage for <strong>7 minutes</strong> until wilted and dripping with brine.`,
+                        hasTimer: true
+                    },
+                    {
+                        num: 3,
+                        title: '3. Fold in Pineapple & Aromatics',
+                        badge: '2 mins',
+                        body: `Gently fold the <strong class="text-theme-800 bg-theme-100 px-1.5 py-0.5 rounded">${q.pineappleStr}</strong> diced pineapple (plus any reserved pineapple juice) and ${q.aromaticInlineStr} into the salted cabbage so the flavors are evenly distributed.`
+                    },
+                    {
+                        num: 4,
+                        title: '4. Pack Tightly & Submerge Under Golden Brine',
+                        badge: '3–5 mins',
+                        body: `Pack the mixture firmly into your <a href="https://amzn.eu/d/0eLh4Iq7" target="_blank" rel="noopener noreferrer" class="text-theme-700 underline font-semibold">glass fermentation jar</a>, pressing down so golden pineapple-cabbage brine rises above the solids. Cover with your reserved outer cabbage leaf and press down with <a href="https://amzn.eu/d/0beqIcKm" target="_blank" rel="noopener noreferrer" class="text-sec-700 underline font-semibold">glass fermentation weights</a> (leave <strong>4 cm headspace</strong> for lively fruit bubbling).`
+                    },
+                    {
+                        num: 5,
+                        title: '5. Ferment 2–3 Weeks (Taste Starting Day 14)',
+                        badge: '18°C–22°C',
+                        body: `Because pineapple's natural sugars accelerate early fermentation in Days 2–7, set the jar on a saucer out of direct sun. Start tasting around <strong>Day 14–21 (2–3 weeks)</strong> while bright tropical tang still shines, or ferment up to <strong>4 weeks</strong> for deeper sourness before removing weights and refrigerating.`
+                    }
+                ];
+            }
+
+            container.innerHTML = stepsData.map(step => {
+                const isDone = !!completed[step.num];
+                const timerHtml = step.hasTimer ? `
+                    <div class="pt-2 flex flex-wrap items-center gap-2.5">
+                        <button type="button" id="btn-massage-timer" onclick="toggleMassageTimer()"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-theme-50 hover:bg-theme-100 text-theme-800 border border-theme-200 text-xs font-semibold transition">
+                            <span id="icon-massage-timer">${massageTimer.running ? '⏸️' : '▶️'}</span>
+                            <span id="label-massage-timer">${massageTimer.running ? 'Pause Timer' : (massageTimer.remaining < 420 && massageTimer.remaining > 0 ? 'Resume Timer' : 'Start 7-Min Massage Timer')}</span>
+                        </button>
+                        <button type="button" id="reset-massage-timer" onclick="resetMassageTimer()"
+                            class="${massageTimer.remaining < 420 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition">
+                            <span>↺ Reset</span>
+                        </button>
+                        <span id="disp-massage-timer" class="font-mono text-sm font-bold text-theme-700 ${massageTimer.remaining < 420 || massageTimer.running ? '' : 'hidden'}">
+                            ${formatSeconds(massageTimer.remaining)}
+                        </span>
+                    </div>
+                ` : '';
+
+                return `
+                    <div id="step-card-${step.num}" class="step-card bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-xs ${isDone ? 'step-completed' : ''}">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="step-cb-${step.num}" ${isDone ? 'checked' : ''} onchange="toggleStep(${step.num})"
+                                class="mt-1.5 w-5 h-5 rounded-md accent-theme cursor-pointer shrink-0">
+                            <div class="flex-1 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <label for="step-cb-${step.num}" class="font-serif-display text-lg sm:text-xl font-bold text-stone-900 cursor-pointer">
+                                        ${step.title}
+                                    </label>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600">${step.badge}</span>
+                                </div>
+                                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">${step.body}</p>
+                                ${timerHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTimeline() {
+            const recipe = RECIPES[appState.activeRecipe];
+            const selectedIdx = appState[recipe.id].selectedMilestone || 0;
+            const startVal = document.getElementById('startDate').value || appState.startDate;
+            const baseDate = new Date(startVal + 'T12:00:00');
+
+            const formatOffsetDate = (days) => {
+                const d = new Date(baseDate);
+                d.setDate(d.getDate() + days);
+                return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+            };
+
+            const summaryContainer = document.getElementById('targetDateSummary');
+            if (recipe.id === 'classic') {
+                summaryContainer.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-theme-50 border border-theme-200 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-theme-700">Earliest Harvest (3 Weeks)</div>
+                            <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${formatOffsetDate(21)}</div>
+                        </div>
+                        <span class="text-xs font-medium text-theme-700 bg-white px-2.5 py-1 rounded-lg border border-theme-200">Crisp &amp; Tangy</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sec-100/70 border border-stone-200 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-sec-700">Full Traditional (4 Weeks)</div>
+                            <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${formatOffsetDate(28)}</div>
+                        </div>
+                        <span class="text-xs font-medium text-sec-700 bg-white px-2.5 py-1 rounded-lg border border-stone-200">Deep Sourness</span>
+                    </div>
+                `;
+            } else {
+                summaryContainer.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-theme-50 border border-theme-200 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-theme-700">Sweet-Tart Peak (2 Weeks)</div>
+                            <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${formatOffsetDate(14)}</div>
+                        </div>
+                        <span class="text-xs font-medium text-theme-700 bg-white px-2.5 py-1 rounded-lg border border-theme-200">Bright Tropical</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sec-100/70 border border-stone-200 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-sec-700">Full Probiotic Tang (3–4 Wks)</div>
+                            <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${formatOffsetDate(21)} – ${formatOffsetDate(28)}</div>
+                        </div>
+                        <span class="text-xs font-medium text-sec-700 bg-white px-2.5 py-1 rounded-lg border border-stone-200">Zesty &amp; Rich</span>
+                    </div>
+                `;
+            }
+
+            const btnContainer = document.getElementById('milestoneButtons');
+            btnContainer.innerHTML = recipe.milestones.map((m, idx) => {
+                const isSel = idx === selectedIdx;
+                const cls = isSel
+                    ? 'text-left p-3 rounded-xl border-2 border-theme-600 bg-white shadow-xs transition'
+                    : 'text-left p-3 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white transition';
+                const titleCls = isSel ? 'text-xs font-bold text-theme-700' : 'text-xs font-bold text-stone-800';
+                return `
+                    <button type="button" onclick="selectMilestone(${idx})" class="${cls}">
+                        <div class="${titleCls}">${m.label}</div>
+                        <div class="text-[11px] text-stone-500 mt-0.5">${m.sub}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const activeM = recipe.milestones[selectedIdx];
+            const milestoneDate = formatOffsetDate(activeM.daysOffset);
+            document.getElementById('milestoneDetailBox').innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 font-bold text-stone-900 mb-1">
+                    <span>${activeM.title}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white text-theme-800 border border-theme-200 text-xs font-semibold">
+                        Target: ${milestoneDate}
+                    </span>
+                </div>
+                <p class="text-stone-600">${activeM.desc}</p>
+            `;
+        }
+
+        // ==========================================
+        // 4. USER INTERACTIONS & MASSAGE TIMER
+        // ==========================================
+        function setCabbageWeight(grams) {
+            const clamped = Math.max(500, Math.min(10000, grams));
+            appState[appState.activeRecipe].cabbageWeight = clamped;
+            document.getElementById('weightInput').value = clamped;
+            document.getElementById('weightSlider').value = Math.min(5000, clamped);
+            saveState();
+            renderPresets();
+            renderIngredientsAndMath();
+            renderSteps();
+        }
+
+        function setCarawayLevel(level) {
+            appState.classic.carawayLevel = level;
+            saveState();
+            renderModifiers();
+            renderIngredientsAndMath();
+            renderSteps();
+        }
+
+        function setPineappleRatio(ratio) {
+            appState.pineapple.pineappleRatio = ratio;
+            saveState();
+            renderModifiers();
+            renderIngredientsAndMath();
+            renderSteps();
+        }
+
+        function setPineappleAromatic(type) {
+            appState.pineapple.aromaticType = type;
+            saveState();
+            renderModifiers();
+            renderIngredientsAndMath();
+            renderSteps();
+        }
+
+        function toggleEquipment(equipId) {
+            const map = appState[appState.activeRecipe].checkedEquip;
+            map[equipId] = !map[equipId];
+            saveState();
+        }
+
+        function toggleStep(stepNum) {
+            const map = appState[appState.activeRecipe].completedSteps;
+            map[stepNum] = !map[stepNum];
+            const card = document.getElementById(`step-card-${stepNum}`);
+            if (map[stepNum]) {
+                card.classList.add('step-completed');
+            } else {
+                card.classList.remove('step-completed');
+            }
+            saveState();
+            updateOverallProgress();
+        }
+
+        function updateOverallProgress() {
+            const recipe = RECIPES[appState.activeRecipe];
+            const completedMap = appState[recipe.id].completedSteps;
+            const total = 5;
+            let count = 0;
+            for (let i = 1; i <= total; i++) {
+                if (completedMap[i]) count++;
+            }
+
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `${count}/${total}`;
+
+            const banner = document.getElementById('completionBanner');
+            if (count === total) {
+                document.getElementById('completionEmoji').textContent = recipe.icon;
+                document.getElementById('completionTitle').textContent = recipe.completionTitle;
+                document.getElementById('completionDesc').textContent = recipe.completionDesc;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function resetCurrentProgress() {
+            const id = appState.activeRecipe;
+            appState[id].completedSteps = {};
+            appState[id].checkedEquip = {};
+            resetMassageTimer();
+            saveState();
+            renderEquipment();
+            renderSteps();
+            updateOverallProgress();
+        }
+
+        function selectMilestone(idx) {
+            appState[appState.activeRecipe].selectedMilestone = idx;
+            saveState();
+            renderTimeline();
+        }
+
+        // 7-Minute Massage Timer (Start, Pause, Reset)
+        const massageTimer = {
+            defaultSeconds: 7 * 60,
+            remaining: 7 * 60,
+            running: false,
+            interval: null
+        };
+
+        function formatSeconds(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function toggleMassageTimer() {
+            const dispEl = document.getElementById('disp-massage-timer');
+            const iconEl = document.getElementById('icon-massage-timer');
+            const labelEl = document.getElementById('label-massage-timer');
+            const resetEl = document.getElementById('reset-massage-timer');
+
+            if (dispEl) dispEl.classList.remove('hidden');
+            if (resetEl) resetEl.classList.remove('hidden');
+
+            if (massageTimer.running) {
+                clearInterval(massageTimer.interval);
+                massageTimer.running = false;
+                if (iconEl) iconEl.textContent = '▶️';
+                if (labelEl) labelEl.textContent = 'Resume Timer';
+            } else {
+                if (massageTimer.remaining <= 0) {
+                    massageTimer.remaining = massageTimer.defaultSeconds;
+                }
+                massageTimer.running = true;
+                if (iconEl) iconEl.textContent = '⏸️';
+                if (labelEl) labelEl.textContent = 'Pause Timer';
+
+                massageTimer.interval = setInterval(() => {
+                    massageTimer.remaining--;
+                    const d = document.getElementById('disp-massage-timer');
+                    if (d) d.textContent = formatSeconds(massageTimer.remaining);
+
+                    if (massageTimer.remaining <= 0) {
+                        clearInterval(massageTimer.interval);
+                        massageTimer.running = false;
+                        const ic = document.getElementById('icon-massage-timer');
+                        const lb = document.getElementById('label-massage-timer');
+                        if (ic) ic.textContent = '✅';
+                        if (lb) lb.textContent = 'Massage Complete!';
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetMassageTimer() {
+            if (massageTimer.interval) {
+                clearInterval(massageTimer.interval);
+            }
+            massageTimer.running = false;
+            massageTimer.remaining = massageTimer.defaultSeconds;
+
+            const dispEl = document.getElementById('disp-massage-timer');
+            const iconEl = document.getElementById('icon-massage-timer');
+            const labelEl = document.getElementById('label-massage-timer');
+            const resetEl = document.getElementById('reset-massage-timer');
+
+            if (dispEl) {
+                dispEl.textContent = formatSeconds(massageTimer.defaultSeconds);
+                dispEl.classList.add('hidden');
+            }
+            if (resetEl) resetEl.classList.add('hidden');
+            if (iconEl) iconEl.textContent = '▶️';
+            if (labelEl) labelEl.textContent = 'Start 7-Min Massage Timer';
+        }
+
+        // ==========================================
+        // 5. INITIALIZATION & INPUT LISTENERS
+        // ==========================================
+        document.getElementById('weightSlider').addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            if (!isNaN(val)) {
+                appState[appState.activeRecipe].cabbageWeight = val;
+                document.getElementById('weightInput').value = val;
+                saveState();
+                renderPresets();
+                renderIngredientsAndMath();
+                renderSteps();
+            }
+        });
+
+        document.getElementById('weightInput').addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            if (!isNaN(val) && val > 0) {
+                appState[appState.activeRecipe].cabbageWeight = val;
+                document.getElementById('weightSlider').value = Math.min(5000, Math.max(500, val));
+                saveState();
+                renderPresets();
+                renderIngredientsAndMath();
+                renderSteps();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            document.getElementById('startDate').value = appState.startDate;
+            switchRecipe(appState.activeRecipe);
+        });
+    </script>
+</body>
+</html>
